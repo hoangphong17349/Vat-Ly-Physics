@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quang học · Thế giới vật lý</title>
+<meta name="description" content="Quang học (nhánh vật lý nghiên cứu ánh sáng và cách nó đi qua các vật) giải thích vì sao chiếc ống hút trông như gãy trong cốc nước, vì sao kính lúp phóng to được và vì sao sợi cáp quang truyền được tín hiệu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html" aria-current="page">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="quang">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Snell, 1621</p>
+      <h2>Quang học</h2>
+      <p class="lede">Quang học (nhánh vật lý nghiên cứu ánh sáng và cách nó đi qua các vật) giải thích vì sao chiếc ống hút trông như gãy trong cốc nước, vì sao kính lúp phóng to được và vì sao sợi cáp quang truyền được tín hiệu.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Phản xạ (ánh sáng bật trở lại khi gặp một bề mặt): góc tới bằng góc phản xạ.</li>
+          <li>Khúc xạ (ánh sáng đổi hướng khi đi từ môi trường này sang môi trường khác, vì tốc độ của nó thay đổi): đi vào môi trường đặc hơn thì tia bị bẻ lại gần pháp tuyến (đường vuông góc với mặt phân cách).</li>
+          <li>Chiết suất (tỉ số giữa tốc độ ánh sáng trong chân không và tốc độ trong môi trường đó): nước khoảng 1,33, thủy tinh khoảng 1,52, kim cương khoảng 2,42.</li>
+          <li>Phản xạ toàn phần (ánh sáng bị phản xạ hết, không đi qua mặt phân cách) xảy ra khi ánh sáng đi từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ với góc tới vượt góc tới hạn. Cáp quang (sợi thủy tinh dẫn ánh sáng) dùng hiện tượng này.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>n₁ · sin θ₁ = n₂ · sin θ₂</code>
+          <p>Định luật Snell (đọc là Xnen). n₁ và n₂ (chiết suất của môi trường thứ nhất và thứ hai), θ₁ (góc tới), θ₂ (góc khúc xạ). Cả hai góc đo từ pháp tuyến.</p></div>
+        <div class="fx"><code>n = c / v</code>
+          <p>c (tốc độ ánh sáng trong chân không, khoảng 299 792 km/s, ki-lô-mét trên giây), v (tốc độ ánh sáng trong môi trường).</p></div>
+      </div>
+      <figure class="lab" id="s-quang">
+        <p class="cap">Khúc xạ ánh sáng</p>
+        <canvas role="img" aria-label="Tia sáng đi qua mặt phân cách giữa hai môi trường và bị bẻ cong"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Góc tới (đo từ pháp tuyến)</span><input type="range" id="e1" data-k="a" min="0" max="89" step="1" value="40" data-unit="°"><output data-for="e1"></output></label>
+          <label class="ctl"><span>Môi trường phía trên (nơi tia sáng đi tới)</span>
+            <select id="e2" data-k="n1"><option value="1" selected>Không khí (1,00)</option><option value="1.33">Nước (1,33)</option><option value="1.52">Thủy tinh (1,52)</option><option value="2.42">Kim cương (2,42)</option></select></label>
+          <label class="ctl"><span>Môi trường phía dưới</span>
+            <select id="e3" data-k="n2"><option value="1">Không khí (1,00)</option><option value="1.33">Nước (1,33)</option><option value="1.52" selected>Thủy tinh (1,52)</option><option value="2.42">Kim cương (2,42)</option></select></label>
+        </div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="dien-tu-hoc.html"><small>← Mảng trước</small><span>Điện từ học</span></a><a href="thuyet-tuong-doi.html"><small>Mảng sau →</small><span>Thuyết tương đối</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 5. Khúc xạ */
+makeSim('s-quang',{
+  draw:function(ctx,w,h,v,C){
+    var cx=w/2,cy=h/2,L=Math.min(w*.42,h*.46),t1=rad(v.a),n1=v.n1,n2=v.n2;
+    ctx.fillStyle=C.acc;
+    ctx.globalAlpha=.04+.07*(n1-1);ctx.fillRect(0,0,w,cy);
+    ctx.globalAlpha=.04+.07*(n2-1);ctx.fillRect(0,cy,w,h-cy);
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
+    ctx.setLineDash([4,5]);ctx.strokeStyle=C.mute;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy-L-6);ctx.lineTo(cx,cy+L+6);ctx.stroke();ctx.setLineDash([]);
+    var sn=n1/n2*Math.sin(t1),tir=sn>=1,t2=tir?0:Math.asin(sn);
+    ctx.lineCap='round';ctx.strokeStyle=C.acc3;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cx-L*Math.sin(t1),cy-L*Math.cos(t1));ctx.lineTo(cx,cy);ctx.stroke();
+    ctx.globalAlpha=tir?1:.35;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+L*Math.sin(t1),cy-L*Math.cos(t1));ctx.stroke();
+    ctx.globalAlpha=1;
+    if(!tir){ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+L*Math.sin(t2),cy+L*Math.cos(t2));ctx.stroke()}
+    ctx.lineWidth=1.5;ctx.strokeStyle=C.mute;
+    ctx.beginPath();ctx.arc(cx,cy,32,-Math.PI/2-t1,-Math.PI/2);ctx.stroke();
+    if(!tir){ctx.beginPath();ctx.arc(cx,cy,32,Math.PI/2-t2,Math.PI/2);ctx.stroke()}
+    ctx.fillStyle=C.fg;ctx.font=MONO;ctx.textAlign='center';
+    ctx.fillText('θ₁ '+nf(v.a,0)+'°',cx-56*Math.sin(t1/2)-14,cy-56*Math.cos(t1/2));
+    if(!tir)ctx.fillText('θ₂ '+nf(deg(t2),1)+'°',cx+56*Math.sin(t2/2)+14,cy+60*Math.cos(t2/2));
+    ctx.textAlign='left';ctx.fillStyle=C.mute;
+    ctx.fillText('n₁ = '+nf(n1,2),12,22);ctx.fillText('n₂ = '+nf(n2,2),12,h-14);
+  },
+  info:function(v){
+    var sn=v.n1/v.n2*Math.sin(rad(v.a)),s;
+    if(sn>=1)s='<b>Phản xạ toàn phần</b>: ánh sáng bật hết trở lại, không đi vào môi trường dưới.';
+    else s='Góc khúc xạ <b>'+nf(deg(Math.asin(sn)),1)+'°</b>.';
+    if(v.n1>v.n2)s+=' Góc tới hạn (góc tới nhỏ nhất gây phản xạ toàn phần) là <b>'+nf(deg(Math.asin(v.n2/v.n1)),1)+'°</b>.';
+    else if(v.n1<v.n2)s+=' Ánh sáng đi vào môi trường đặc hơn nên tia bị bẻ lại gần pháp tuyến, và không có góc tới hạn.';
+    else s+=' Hai môi trường giống nhau nên tia đi thẳng.';
+    return s;
+  }
+});
+})();
+</script>
+</body>
+</html>

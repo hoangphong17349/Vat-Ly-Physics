@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cơ học lượng tử · Thế giới vật lý</title>
+<meta name="description" content="Cơ học lượng tử (lý thuyết mô tả vật chất ở thang nguyên tử và nhỏ hơn) cho biết hạt không có vị trí xác định trước khi đo, chỉ có xác suất tìm thấy nó ở chỗ này hay chỗ kia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html" aria-current="page">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="luong-tu">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Planck 1900 đến Schrödinger 1926</p>
+      <h2>Cơ học lượng tử</h2>
+      <p class="lede">Cơ học lượng tử (lý thuyết mô tả vật chất ở thang nguyên tử và nhỏ hơn) cho biết hạt không có vị trí xác định trước khi đo, chỉ có xác suất tìm thấy nó ở chỗ này hay chỗ kia.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Lượng tử hóa (năng lượng chỉ nhận một số giá trị rời rạc, từng bậc, không liên tục): electron trong nguyên tử chỉ ở những mức năng lượng nhất định.</li>
+          <li>Lưỡng tính sóng và hạt (mọi hạt vừa có tính chất hạt vừa có tính chất sóng): electron cũng cho vân giao thoa như ánh sáng.</li>
+          <li>Hàm sóng (hàm toán học mô tả trạng thái của hạt): bình phương độ lớn của nó là mật độ xác suất (khả năng tìm thấy hạt tại mỗi điểm).</li>
+          <li>Nguyên lý bất định Heisenberg (đọc là Hai-xen-bẹc): không thể biết đồng thời chính xác cả vị trí lẫn động lượng của hạt (động lượng là khối lượng nhân vận tốc).</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>Eₙ = n² · h² / (8 · m · L²)</code>
+          <p>Năng lượng của hạt trong hộp. n (số nguyên 1, 2, 3, ... đánh số mức năng lượng), h (hằng số Planck, 6,626·10⁻³⁴ J·s, jun nhân giây), m (khối lượng hạt), L (bề rộng hộp).</p></div>
+        <div class="fx"><code>Δx · Δp ≥ ħ / 2</code>
+          <p>Δx (độ bất định về vị trí), Δp (độ bất định về động lượng), ħ (đọc là hát-ba, bằng h chia cho 2π).</p></div>
+      </div>
+      <figure class="lab" id="s-luong-tu">
+        <p class="cap">Hạt trong hộp (hạt bị nhốt giữa hai bức tường mà nó không thể vượt qua)</p>
+        <canvas role="img" aria-label="Hàm sóng và mật độ xác suất của hạt trong hộp, cùng các điểm đo vị trí"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Mức năng lượng n (số nguyên, càng lớn thì năng lượng càng cao)</span><input type="range" id="g1" data-k="n" min="1" max="8" step="1" value="2"><output data-for="g1"></output></label>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" data-act="do1">Đo vị trí 1 lần</button>
+          <button class="btn" type="button" data-act="do25">Đo 25 lần</button>
+          <button class="btn" type="button" data-act="clr">Xóa kết quả</button>
+          <button class="btn" type="button" data-play></button>
+        </div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="thuyet-tuong-doi.html"><small>← Mảng trước</small><span>Thuyết tương đối</span></a><a href="vat-ly-hat-nhan.html"><small>Mảng sau →</small><span>Hạt nhân</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 7. Hạt trong hộp */
+(function(){
+  var dots=[];
+  function sample(n){for(var i=0;i<400;i++){var x=Math.random();if(Math.random()<Math.pow(Math.sin(n*Math.PI*x),2))return x}return .5}
+  makeSim('s-luong-tu',{animated:true,
+    onchange:function(){dots=[]},
+    act:function(a){
+      if(a==='clr')dots=[];
+      else{var k=a==='do25'?25:1;for(var i=0;i<k;i++)dots.push(sample(this.v.n))}
+    },
+    draw:function(ctx,w,h,v,C,s){
+      var n=v.n,m=28,x0=m,x1=w-m,W=x1-x0,yb=h*.3,a=h*.2,yd=h*.76,hd=h*.18;
+      ctx.strokeStyle=C.fg;ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x0,yb-a-14);ctx.lineTo(x0,yb+a+14);ctx.moveTo(x1,yb-a-14);ctx.lineTo(x1,yb+a+14);ctx.stroke();
+      ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,yb);ctx.lineTo(x1,yb);ctx.moveTo(x0,yd);ctx.lineTo(x1,yd);ctx.stroke();
+      var wt=s.t*(.5+.1*n*n);
+      ctx.strokeStyle=C.acc;ctx.lineWidth=2.5;ctx.beginPath();
+      for(var i=0;i<=W;i+=2){var u=i/W,y=yb-Math.sin(n*Math.PI*u)*Math.cos(wt)*a;i?ctx.lineTo(x0+i,y):ctx.moveTo(x0+i,y)}
+      ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x0,yd);
+      for(var j=0;j<=W;j+=2){var u2=j/W;ctx.lineTo(x0+j,yd-Math.pow(Math.sin(n*Math.PI*u2),2)*hd)}
+      ctx.lineTo(x1,yd);ctx.closePath();ctx.globalAlpha=.3;ctx.fillStyle=C.acc3;ctx.fill();ctx.globalAlpha=1;
+      ctx.strokeStyle=C.acc3;ctx.lineWidth=2;ctx.beginPath();
+      for(var k=0;k<=W;k+=2){var u3=k/W,yy=yd-Math.pow(Math.sin(n*Math.PI*u3),2)*hd;k?ctx.lineTo(x0+k,yy):ctx.moveTo(x0+k,yy)}
+      ctx.stroke();
+      ctx.strokeStyle=C.acc2;ctx.lineWidth=2;ctx.globalAlpha=.6;
+      for(var d=0;d<dots.length;d++){var dx=x0+dots[d]*W;ctx.beginPath();ctx.moveTo(dx,yd+6);ctx.lineTo(dx,yd+h*.07);ctx.stroke()}
+      ctx.globalAlpha=1;
+      ctx.fillStyle=C.mute;ctx.font=MONO;ctx.textAlign='left';
+      ctx.fillText('Hàm sóng ψ (dao động theo thời gian)',x0+8,yb-a-16>12?yb-a-16:14);
+      ctx.fillText('Mật độ xác suất |ψ|²',x0+8,yd-hd-8);
+      ctx.fillText('Các lần đo vị trí',x0+8,h-6);
+    },
+    info:function(v){
+      var n=v.n;
+      return 'Mức năng lượng thứ <b>'+n+'</b>: E = <b>'+(n*n)+' · E₁</b> (gấp '+(n*n)+' lần mức thấp nhất). Số nút (điểm hạt không bao giờ xuất hiện): <b>'+(n-1)+'</b>. Đã đo <b>'+dots.length+'</b> lần. Đo nhiều lần, các vạch đỏ sẽ dày ở nơi |ψ|² cao. Tốc độ dao động của hàm sóng đã được làm chậm để dễ nhìn.';
+    }
+  });
+})();
+})();
+</script>
+</body>
+</html>

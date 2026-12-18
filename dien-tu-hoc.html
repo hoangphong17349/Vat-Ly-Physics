@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điện từ học · Thế giới vật lý</title>
+<meta name="description" content="Điện từ học (nhánh vật lý về điện tích, từ trường và mối liên hệ giữa chúng) gộp điện, từ và ánh sáng vào một lý thuyết duy nhất. Nhờ nó mà có bóng đèn, động cơ điện và sóng vô tuyến.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html" aria-current="page">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="dien">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Maxwell, 1865</p>
+      <h2>Điện từ học</h2>
+      <p class="lede">Điện từ học (nhánh vật lý về điện tích, từ trường và mối liên hệ giữa chúng) gộp điện, từ và ánh sáng vào một lý thuyết duy nhất. Nhờ nó mà có bóng đèn, động cơ điện và sóng vô tuyến.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Điện tích (tính chất của hạt khiến nó chịu lực điện) có hai loại, dương và âm. Cùng dấu thì đẩy nhau, khác dấu thì hút nhau.</li>
+          <li>Điện trường (vùng không gian quanh điện tích mà ở đó điện tích khác chịu lực) hướng từ điện tích dương ra ngoài và vào điện tích âm.</li>
+          <li>Dòng điện sinh ra từ trường (vùng không gian quanh nam châm hoặc dòng điện mà ở đó có lực từ), và từ trường biến thiên lại sinh ra dòng điện.</li>
+          <li>Sóng điện từ (điện trường và từ trường cùng dao động và lan truyền) chính là ánh sáng, sóng vô tuyến và tia X.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>F = k · |q₁ · q₂| / r²</code>
+          <p>Định luật Coulomb (Cu-lông). F (lực điện, N, niutơn), k (hằng số, khoảng 9·10⁹ N·m²/C²), q₁ và q₂ (hai điện tích, đơn vị C, culông), r (khoảng cách giữa chúng, m, mét). Khoảng cách tăng gấp đôi thì lực giảm còn một phần tư.</p></div>
+        <div class="fx"><code>U = I · R</code>
+          <p>Định luật Ôm. U (hiệu điện thế, V, vôn: độ chênh năng lượng trên mỗi culông điện tích), I (cường độ dòng điện, A, ampe), R (điện trở, Ω, ôm: mức cản trở dòng điện).</p></div>
+      </div>
+      <figure class="lab" id="s-dien">
+        <p class="cap">Điện trường của hai điện tích</p>
+        <canvas role="img" aria-label="Các mũi tên chỉ hướng điện trường quanh hai điện tích"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Điện tích bên trái (bội số của điện tích electron; dương đỏ, âm xanh)</span><input type="range" id="d1" data-k="q1" min="-3" max="3" step="1" value="2" data-sign="1"><output data-for="d1"></output></label>
+          <label class="ctl"><span>Điện tích bên phải</span><input type="range" id="d2" data-k="q2" min="-3" max="3" step="1" value="-2" data-sign="1"><output data-for="d2"></output></label>
+          <label class="ctl"><span>Khoảng cách giữa hai điện tích</span><input type="range" id="d3" data-k="d" min="20" max="80" step="1" value="50" data-unit="%"><output data-for="d3"></output></label>
+        </div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="nhiet-dong-luc-hoc.html"><small>← Mảng trước</small><span>Nhiệt động lực học</span></a><a href="quang-hoc.html"><small>Mảng sau →</small><span>Quang học</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 4. Điện trường */
+makeSim('s-dien',{
+  draw:function(ctx,w,h,v,C){
+    var cy=h/2,dx=v.d/100*w*.45,ch=[{x:w/2-dx,y:cy,q:v.q1},{x:w/2+dx,y:cy,q:v.q2}],st=28;
+    for(var gy=st/2;gy<h;gy+=st)for(var gx=st/2;gx<w;gx+=st){
+      var ex=0,ey=0,near=false;
+      for(var i=0;i<2;i++){var c=ch[i],rx=gx-c.x,ry=gy-c.y,r2=rx*rx+ry*ry+1;if(r2<400)near=true;var r3=Math.pow(r2,1.5);ex+=c.q*rx/r3;ey+=c.q*ry/r3}
+      if(near)continue;
+      var mg=Math.hypot(ex,ey);if(mg<1e-9)continue;
+      var ux=ex/mg,uy=ey/mg;
+      ctx.globalAlpha=clamp(.18+mg*9000,0,1);ctx.strokeStyle=C.acc;ctx.fillStyle=C.acc;ctx.lineWidth=1.6;
+      arrow(ctx,gx-ux*8,gy-uy*8,gx+ux*8,gy+uy*8,5);
+    }
+    ctx.globalAlpha=1;
+    for(var j=0;j<2;j++){
+      var q=ch[j];var r=q.q===0?6:9+3*Math.abs(q.q);
+      ctx.beginPath();ctx.arc(q.x,q.y,r,0,TAU);
+      if(q.q===0){ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.stroke()}
+      else{ctx.fillStyle=q.q>0?C.acc2:C.acc;ctx.fill();ctx.fillStyle=C.lab;ctx.font='bold 15px "IBM Plex Sans", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(q.q>0?'+':'−',q.x,q.y+1);ctx.textBaseline='alphabetic'}
+    }
+  },
+  info:function(v){
+    var pr=v.q1*v.q2;
+    if(pr===0)return 'Có một điện tích bằng 0, nên giữa hai điện tích không có lực điện. Mũi tên chỉ hướng điện trường của điện tích còn lại. Mũi tên đậm là nơi trường mạnh.';
+    var rel=Math.abs(pr)/Math.pow(v.d/50,2);
+    return 'Hai điện tích '+(pr>0?'<b>đẩy</b> nhau (cùng dấu)':'<b>hút</b> nhau (khác dấu)')+'. Độ lớn lực tương đối <b>'+nf(rel,2)+'</b> (1,00 là lúc hai điện tích có tích bằng 1 ở khoảng cách 50%). Kéo hai điện tích ra xa gấp đôi thì lực chỉ còn một phần tư.';
+  }
+});
+})();
+</script>
+</body>
+</html>

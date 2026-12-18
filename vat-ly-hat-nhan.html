@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vật lý hạt nhân và hạt cơ bản · Thế giới vật lý</title>
+<meta name="description" content="Vật lý hạt nhân (nghiên cứu phần lõi của nguyên tử) và vật lý hạt cơ bản (nghiên cứu các hạt không chia nhỏ thêm được nữa) giải thích vì sao Mặt Trời cháy, vì sao có chất phóng xạ và vì sao nhà máy điện hạt nhân chạy được.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html" aria-current="page">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="hat-nhan">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Becquerel, 1896</p>
+      <h2>Vật lý hạt nhân và hạt cơ bản</h2>
+      <p class="lede">Vật lý hạt nhân (nghiên cứu phần lõi của nguyên tử) và vật lý hạt cơ bản (nghiên cứu các hạt không chia nhỏ thêm được nữa) giải thích vì sao Mặt Trời cháy, vì sao có chất phóng xạ và vì sao nhà máy điện hạt nhân chạy được.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Hạt nhân (lõi nguyên tử) gồm proton (hạt mang điện dương) và neutron (hạt không mang điện), giữ với nhau bằng lực mạnh (lực mạnh hơn lực điện ở khoảng cách rất ngắn).</li>
+          <li>Phóng xạ (hạt nhân không bền tự biến đổi và phát ra bức xạ): không đoán được khi nào một hạt nhân cụ thể phân rã, nhưng đoán rất chính xác với số lượng lớn.</li>
+          <li>Phân hạch (hạt nhân nặng tách thành hai hạt nhân nhẹ hơn và tỏa năng lượng) dùng trong nhà máy điện. Nhiệt hạch (hai hạt nhân nhẹ hợp lại và tỏa năng lượng) là nguồn năng lượng của Mặt Trời.</li>
+          <li>Mô hình chuẩn (lý thuyết hiện nay về các hạt cơ bản): proton và neutron gồm các hạt quark (hạt cơ bản nhỏ hơn), còn electron là hạt cơ bản. Hạt Higgs (hạt gắn với trường làm cho các hạt cơ bản có khối lượng) được tìm thấy năm 2012.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>N(t) = N₀ · 2^(−t / T½)</code>
+          <p>N(t) (số hạt nhân còn lại sau thời gian t), N₀ (số hạt nhân ban đầu), T½ (chu kỳ bán rã: thời gian để một nửa số hạt nhân phân rã), t (thời gian trôi qua).</p></div>
+        <div class="fx"><code>E = Δm · c²</code>
+          <p>Δm (độ hụt khối: phần khối lượng biến thành năng lượng khi hạt nhân phản ứng), c (tốc độ ánh sáng), E (năng lượng tỏa ra).</p></div>
+      </div>
+      <figure class="lab" id="s-hat-nhan">
+        <p class="cap">400 hạt nhân phóng xạ</p>
+        <canvas class="tall" role="img" aria-label="Lưới 400 hạt nhân đang phân rã dần và đồ thị số hạt còn lại theo thời gian"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Chu kỳ bán rã (thời gian mô phỏng để một nửa số hạt nhân phân rã)</span><input type="range" id="h1" data-k="T" min="1" max="8" step="0.5" value="3" data-dec="1" data-unit=" s"><output data-for="h1"></output></label>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" data-act="reset">Làm lại</button>
+          <button class="btn" type="button" data-play></button>
+        </div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="co-hoc-luong-tu.html"><small>← Mảng trước</small><span>Cơ học lượng tử</span></a><a href="thien-van-hoc.html"><small>Mảng sau →</small><span>Thiên văn học</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 8. Phóng xạ */
+(function(){
+  var N=400,alive=null,hist=[],count=N;
+  function reset(s){alive=new Uint8Array(N).fill(1);count=N;hist=[[0,N]];s.t=0;s.lastH=0;s.dirty=true}
+  makeSim('s-hat-nhan',{animated:true,
+    onresize:function(s){if(!alive)reset(s)},
+    onchange:function(){reset(this);this.setRun(true)},
+    act:function(){reset(this);this.setRun(true)},
+    step:function(dt){
+      var T=this.v.T,p=1-Math.pow(.5,dt/T);
+      for(var i=0;i<N;i++)if(alive[i]&&Math.random()<p){alive[i]=0;count--}
+      if(this.t-this.lastH>=.1){this.lastH=this.t;hist.push([this.t,count])}
+      if(this.t>=7*T){this.setRun(false)}
+    },
+    draw:function(ctx,w,h,v,C){
+      var g=Math.min(h-20,w*.44),c0=g/20,gx=10,gy=(h-g)/2;
+      for(var i=0;i<N;i++){
+        var r=i%20,q=(i/20)|0;
+        ctx.globalAlpha=alive[i]?1:.5;ctx.fillStyle=alive[i]?C.acc:C.line;
+        ctx.fillRect(gx+r*c0+1,gy+q*c0+1,c0-2,c0-2);
+      }
+      ctx.globalAlpha=1;
+      var px0=gx+g+36,px1=w-14,py0=16,py1=h-34,T=v.T,tmax=7*T;
+      var X=function(t){return px0+(t/tmax)*(px1-px0)},Y=function(n){return py1-(n/N)*(py1-py0)};
+      ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px0,py0);ctx.lineTo(px0,py1);ctx.lineTo(px1,py1);ctx.stroke();
+      ctx.fillStyle=C.mute;ctx.font=MONO;ctx.textAlign='right';
+      ctx.fillText('400',px0-4,py0+4);ctx.fillText('200',px0-4,Y(200)+4);ctx.fillText('0',px0-4,py1+4);
+      ctx.textAlign='center';
+      for(var k=1;k<=7;k++){ctx.beginPath();ctx.moveTo(X(k*T),py1);ctx.lineTo(X(k*T),py1+4);ctx.stroke();ctx.fillText(String(k),X(k*T),py1+16)}
+      ctx.fillText('thời gian (đơn vị T½)',(px0+px1)/2,h-6);
+      ctx.setLineDash([4,4]);ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.beginPath();
+      for(var j=0;j<=70;j++){var t=tmax*j/70,y=Y(N*Math.pow(.5,t/T));j?ctx.lineTo(X(t),y):ctx.moveTo(X(t),y)}
+      ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle=C.acc2;ctx.lineWidth=2;ctx.beginPath();
+      for(var m=0;m<hist.length;m++){var hx=X(Math.min(hist[m][0],tmax)),hy=Y(hist[m][1]);m?ctx.lineTo(hx,hy):ctx.moveTo(hx,hy)}
+      ctx.stroke();
+    },
+    info:function(v,s){
+      var th=N*Math.pow(.5,s.t/v.T);
+      return 'Sau <b>'+nf(s.t,1)+' s</b> mô phỏng còn <b>'+count+'</b> trên 400 hạt nhân chưa phân rã. Lý thuyết dự đoán <b>'+nf(th,0)+'</b>. Đường đỏ là số đo, đường đứt là lý thuyết. Mỗi chu kỳ bán rã, số hạt nhân còn lại giảm một nửa.';
+    }
+  });
+})();
+})();
+</script>
+</body>
+</html>

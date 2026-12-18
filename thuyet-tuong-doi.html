@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thuyết tương đối · Thế giới vật lý</title>
+<meta name="description" content="Thuyết tương đối (lý thuyết của Einstein về không gian, thời gian và hấp dẫn) cho thấy thời gian và chiều dài không tuyệt đối: chúng phụ thuộc vào chuyển động của người quan sát.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html" aria-current="page">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="tuong-doi">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Einstein, 1905 và 1915</p>
+      <h2>Thuyết tương đối</h2>
+      <p class="lede">Thuyết tương đối (lý thuyết của Einstein về không gian, thời gian và hấp dẫn) cho thấy thời gian và chiều dài không tuyệt đối: chúng phụ thuộc vào chuyển động của người quan sát.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Tốc độ ánh sáng trong chân không (ký hiệu c, khoảng 299 792 km/s) như nhau với mọi người quan sát, và không vật nào có khối lượng đạt tới được nó.</li>
+          <li>Giãn nở thời gian: nhìn từ người đứng yên, đồng hồ chuyển động chạy chậm hơn. Hiệu ứng này đã được đo bằng đồng hồ nguyên tử (đồng hồ dùng dao động của nguyên tử để đếm giờ) đặt trên máy bay.</li>
+          <li>Co ngắn chiều dài: nhìn từ người đứng yên, vật chuyển động ngắn đi theo hướng chuyển động.</li>
+          <li>Thuyết tương đối rộng (phần mở rộng cho hấp dẫn) nói khối lượng làm cong không-thời gian (không gian ba chiều ghép với thời gian thành một nền bốn chiều). GPS (Global Positioning System, hệ thống định vị bằng vệ tinh) phải hiệu chỉnh cả hai hiệu ứng thời gian mới chỉ đúng được.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>γ = 1 / √(1 − v²/c²)</code>
+          <p>γ (đọc là gam-ma, hệ số Lorentz, cho biết hiệu ứng mạnh đến đâu; bằng 1 khi đứng yên), v (vận tốc của vật), c (tốc độ ánh sáng).</p></div>
+        <div class="fx"><code>Δt = γ · Δt₀      L = L₀ / γ</code>
+          <p>Δt₀ (thời gian đo trên đồng hồ chuyển động), Δt (thời gian người đứng yên đo được), L₀ (chiều dài lúc đứng yên), L (chiều dài lúc chuyển động).</p></div>
+        <div class="fx"><code>E = m · c²</code>
+          <p>E (năng lượng, J, jun), m (khối lượng, kg, kilôgam). Khối lượng và năng lượng có thể đổi cho nhau.</p></div>
+      </div>
+      <figure class="lab" id="s-tuong-doi">
+        <p class="cap">Con tàu vũ trụ</p>
+        <canvas role="img" aria-label="Hai chiếc đồng hồ, một trên Trái Đất, một trên tàu, và thanh chiều dài của tàu bị co lại"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Vận tốc của tàu so với c (c là tốc độ ánh sáng)</span><input type="range" id="f1" data-k="b" min="0" max="0.999" step="0.001" value="0.8" data-dec="3" data-unit=" c"><output data-for="f1"></output></label>
+        </div>
+        <div class="row"><button class="btn" type="button" data-play></button></div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="quang-hoc.html"><small>← Mảng trước</small><span>Quang học</span></a><a href="co-hoc-luong-tu.html"><small>Mảng sau →</small><span>Cơ học lượng tử</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 6. Tương đối */
+makeSim('s-tuong-doi',{animated:true,
+  draw:function(ctx,w,h,v,C,s){
+    var b=v.b,g=1/Math.sqrt(1-b*b),r=Math.min(w*.16,h*.2),cy=h*.3;
+    function clock(cx,label,rate,col){
+      ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();
+      for(var i=0;i<12;i++){var a=i*TAU/12;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*.86,cy+Math.sin(a)*r*.86);ctx.lineTo(cx+Math.cos(a)*r*.96,cy+Math.sin(a)*r*.96);ctx.stroke()}
+      var a2=-Math.PI/2+TAU*(s.t*rate/10);
+      ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a2)*r*.78,cy+Math.sin(a2)*r*.78);ctx.stroke();
+      ctx.fillStyle=C.fg;ctx.font=MONO;ctx.textAlign='center';ctx.fillText(label,cx,cy+r+20);
+    }
+    clock(w*.27,'Trái Đất',1,C.acc);clock(w*.73,'Trên tàu',1/g,C.acc2);
+    var bx=w*.08,bw=w*.84,by=h*.78,bh=22;
+    ctx.setLineDash([4,4]);ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.strokeRect(bx,by,bw,bh);ctx.setLineDash([]);
+    var Lw=bw/g;ctx.fillStyle=C.acc2;ctx.fillRect(bx,by,Lw,bh);
+    ctx.beginPath();ctx.moveTo(bx+Lw,by);ctx.lineTo(bx+Lw+14,by+bh/2);ctx.lineTo(bx+Lw,by+bh);ctx.closePath();ctx.fill();
+    ctx.fillStyle=C.mute;ctx.font=MONO;ctx.textAlign='left';
+    ctx.fillText('Lúc đứng yên: 100 m',bx,by-8);
+    ctx.fillText('Người ở Trái Đất đo: '+nf(100/g,1)+' m',bx,by+bh+18);
+  },
+  info:function(v){
+    var g=1/Math.sqrt(1-v.b*v.b);
+    return 'Tàu đi <b>'+nf(v.b*299792,0)+' km/s</b> (ki-lô-mét trên giây). Hệ số γ = <b>'+nf(g,3)+'</b>. Một giây trên tàu ứng với <b>'+nf(g,2)+' giây</b> ở Trái Đất, và tàu dài 100 m chỉ còn <b>'+nf(100/g,1)+' m</b>. Kim đồng hồ Trái Đất quay một vòng sau 10 giây.';
+  }
+});
+})();
+</script>
+</body>
+</html>

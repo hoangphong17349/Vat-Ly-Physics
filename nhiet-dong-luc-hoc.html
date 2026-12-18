@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhiệt động lực học · Thế giới vật lý</title>
+<meta name="description" content="Nhiệt động lực học (nhánh vật lý nghiên cứu nhiệt, công và năng lượng của một số rất lớn hạt) cho biết vì sao tách trà nóng nguội dần và vì sao động cơ không bao giờ biến được toàn bộ nhiệt thành công.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html" aria-current="page">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="nhiet">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Carnot, 1824</p>
+      <h2>Nhiệt động lực học</h2>
+      <p class="lede">Nhiệt động lực học (nhánh vật lý nghiên cứu nhiệt, công và năng lượng của một số rất lớn hạt) cho biết vì sao tách trà nóng nguội dần và vì sao động cơ không bao giờ biến được toàn bộ nhiệt thành công.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Nhiệt độ đo mức chuyển động hỗn loạn trung bình của các phân tử: nóng hơn nghĩa là phân tử chạy nhanh hơn.</li>
+          <li>Định luật thứ nhất (năng lượng được bảo toàn): nhiệt đưa vào hệ bằng độ tăng nội năng (tổng năng lượng của các phân tử trong hệ) cộng với công mà hệ sinh ra.</li>
+          <li>Định luật thứ hai: nhiệt tự truyền từ vật nóng sang vật lạnh, không tự truyền ngược lại. Entropy (đại lượng đo mức hỗn loạn của hệ) của hệ kín không giảm.</li>
+          <li>Độ không tuyệt đối (0 K, kenvin, tức −273,15 °C, độ xê) là nhiệt độ thấp nhất có thể, và không thể đạt tới chính xác.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>p · V = n · R · T</code>
+          <p>Công thức của khí lý tưởng (khí mô hình mà các phân tử chỉ va chạm, không hút nhau). p (áp suất, Pa, pascan), V (thể tích, m³, mét khối), n (số mol: đơn vị đếm lượng chất, 1 mol có khoảng 6,02·10²³ hạt), R (hằng số khí, khoảng 8,314 J/(mol·K)), T (nhiệt độ tuyệt đối, K, kenvin).</p></div>
+        <div class="fx"><code>ΔU = Q − W</code>
+          <p>Δ (đọc là đen-ta, độ biến thiên), U (nội năng), Q (nhiệt hệ nhận vào), W (công hệ sinh ra), đơn vị J (jun, đơn vị của năng lượng).</p></div>
+      </div>
+      <figure class="lab" id="s-nhiet">
+        <p class="cap">Hộp khí có pít-tông (pít-tông là tấm chắn di động, đẩy vào hoặc kéo ra)</p>
+        <canvas role="img" aria-label="Các phân tử khí nảy trong một hộp có thành bên phải di động"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Nhiệt độ (K, kenvin; 300 K khoảng 27 °C)</span><input type="range" id="c1" data-k="T" min="100" max="600" step="10" value="300" data-unit=" K"><output data-for="c1"></output></label>
+          <label class="ctl"><span>Thể tích hộp (phần trăm so với lúc rộng nhất)</span><input type="range" id="c2" data-k="vol" min="30" max="100" step="1" value="100" data-unit="%"><output data-for="c2"></output></label>
+        </div>
+        <div class="row"><button class="btn" type="button" data-play></button></div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="dao-dong-va-song.html"><small>← Mảng trước</small><span>Dao động và sóng</span></a><a href="dien-tu-hoc.html"><small>Mảng sau →</small><span>Điện từ học</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 3. Khí trong hộp */
+(function(){
+  var N=90,P=[];
+  function geo(s){var m=12;return{m:m,Lw:(s.w-2*m)*s.v.vol/100,Hh:s.h-2*m}}
+  function init(s){
+    P=[];var g=geo(s),sum=0;
+    for(var i=0;i<N;i++){
+      var sp=.8*Math.sqrt(-2*Math.log(1-Math.random())),a=Math.random()*TAU;
+      P.push({x:Math.random()*g.Lw,y:Math.random()*g.Hh,vx:sp*Math.cos(a),vy:sp*Math.sin(a),sp:sp});sum+=sp*sp;
+    }
+    s.meanV2=sum/N;s.acc=0;s.accT=0;s.p=1;
+  }
+  makeSim('s-nhiet',{animated:true,
+    onresize:function(s){if(!P.length)init(s)},
+    step:function(dt){
+      var g=geo(this),sp=Math.sqrt(this.v.T/300)*120,imp=0;
+      for(var i=0;i<P.length;i++){
+        var p=P[i];p.x+=p.vx*sp*dt;p.y+=p.vy*sp*dt;
+        if(p.x<0){p.x=-p.x;p.vx=Math.abs(p.vx);imp+=2*p.vx*sp}
+        else if(p.x>g.Lw){p.x=2*g.Lw-p.x;if(p.x<0)p.x=g.Lw*.5;p.vx=-Math.abs(p.vx);imp+=2*Math.abs(p.vx)*sp}
+        if(p.y<0){p.y=-p.y;p.vy=Math.abs(p.vy);imp+=2*p.vy*sp}
+        else if(p.y>g.Hh){p.y=2*g.Hh-p.y;if(p.y<0)p.y=g.Hh*.5;p.vy=-Math.abs(p.vy);imp+=2*Math.abs(p.vy)*sp}
+      }
+      this.acc+=imp;this.accT+=dt;
+      if(this.accT>=.6){
+        var pr=this.acc/this.accT/(2*(g.Lw+g.Hh));
+        var A1=(this.w-24)*(this.h-24),pref=N*this.meanV2*14400/(2*A1);
+        this.p=.7*this.p+.3*(pr/pref);this.acc=0;this.accT=0;
+      }
+    },
+    draw:function(ctx,w,h,v,C){
+      var m=12,Lw=(w-2*m)*v.vol/100,Hh=h-2*m;
+      ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.strokeRect(m,m,Lw,Hh);
+      ctx.fillStyle=C.mute;ctx.fillRect(m+Lw-2,m-2,6,Hh+4);
+      for(var i=0;i<P.length;i++){
+        var p=P[i];ctx.fillStyle=p.sp>1.1?C.acc2:C.acc;
+        ctx.beginPath();ctx.arc(m+Math.min(p.x,Lw),m+Math.min(p.y,Hh),3.2,0,TAU);ctx.fill();
+      }
+    },
+    info:function(v,s){
+      var pv=s.p*(v.vol/100)/(v.T/300);
+      return 'Áp suất tương đối <b>'+nf(s.p,2)+'</b> (1,00 là lúc 300 K, hộp rộng nhất) · p·V/T tương đối <b>'+nf(pv,2)+'</b>. Giá trị này gần 1 nghĩa là khí tuân theo định luật khí lý tưởng. Hạt đỏ chạy nhanh, hạt xanh chạy chậm.'
+    }
+  });
+})();
+})();
+</script>
+</body>
+</html>

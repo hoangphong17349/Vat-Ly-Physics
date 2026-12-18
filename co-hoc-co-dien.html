@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cơ học cổ điển · Thế giới vật lý</title>
+<meta name="description" content="Cơ học cổ điển (nhánh vật lý mô tả chuyển động của những vật mắt thường nhìn thấy, chuyển động chậm hơn ánh sáng rất nhiều) giải thích vì sao quả bóng bay theo đường cong và vì sao vệ tinh không rơi xuống đất.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html" aria-current="page">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="co-hoc">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Newton, 1687</p>
+      <h2>Cơ học cổ điển</h2>
+      <p class="lede">Cơ học cổ điển (nhánh vật lý mô tả chuyển động của những vật mắt thường nhìn thấy, chuyển động chậm hơn ánh sáng rất nhiều) giải thích vì sao quả bóng bay theo đường cong và vì sao vệ tinh không rơi xuống đất.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Quán tính (xu hướng giữ nguyên trạng thái chuyển động): vật đứng yên hay chuyển động thẳng đều cho đến khi có lực tác dụng.</li>
+          <li>Lực làm đổi vận tốc: cùng một lực, vật nặng đổi vận tốc chậm hơn vật nhẹ.</li>
+          <li>Mọi lực đều có phản lực (lực cùng độ lớn, ngược hướng, tác dụng lên vật kia): bạn đẩy tường thì tường đẩy lại bạn.</li>
+          <li>Bảo toàn năng lượng (tổng năng lượng của hệ kín không tự mất đi hay tự sinh ra): động năng (năng lượng do chuyển động) đổi thành thế năng (năng lượng do vị trí) và ngược lại.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>F = m · a</code>
+          <p>F (lực, đơn vị N, niutơn), m (khối lượng, đơn vị kg, kilôgam), a (gia tốc, đơn vị m/s², mét trên giây bình phương, tức mức tăng vận tốc sau mỗi giây).</p></div>
+        <div class="fx"><code>R = v² · sin(2θ) / g</code>
+          <p>R (tầm xa, đơn vị m, mét), v (vận tốc ban đầu, m/s, mét trên giây), θ (góc ném, đo bằng độ), sin (hàm lượng giác cho tỉ số giữa cạnh đối và cạnh huyền trong tam giác vuông), g (gia tốc rơi tự do, trên Trái Đất khoảng 9,81 m/s²).</p></div>
+      </div>
+      <figure class="lab" id="s-co-hoc">
+        <p class="cap">Ném xiên (ném vật chếch lên, bỏ qua sức cản không khí)</p>
+        <canvas role="img" aria-label="Quỹ đạo của vật ném xiên, vẽ theo vận tốc, góc ném và hành tinh đã chọn"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Vận tốc ban đầu (m/s, mét trên giây)</span><input type="range" id="a1" data-k="v" min="5" max="40" step="1" value="22" data-unit=" m/s"><output data-for="a1"></output></label>
+          <label class="ctl"><span>Góc ném so với mặt đất</span><input type="range" id="a2" data-k="ang" min="5" max="85" step="1" value="45" data-unit="°"><output data-for="a2"></output></label>
+          <label class="ctl"><span>Nơi ném (mỗi nơi có gia tốc rơi tự do khác nhau)</span>
+            <select id="a3" data-k="g"><option value="9.81">Trái Đất (9,81 m/s²)</option><option value="1.62">Mặt Trăng (1,62 m/s²)</option><option value="3.71">Sao Hỏa (3,71 m/s²)</option></select></label>
+        </div>
+        <div class="row"><button class="btn" type="button" data-play></button></div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="index.html"><small>← Quay lại</small><span>Trang chủ</span></a><a href="dao-dong-va-song.html"><small>Mảng sau →</small><span>Dao động và sóng</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 1. Cơ học: ném xiên */
+function proj(v){var th=rad(v.ang),vx=v.v*Math.cos(th),vy=v.v*Math.sin(th),T=2*vy/v.g;return{vx:vx,vy:vy,T:T,R:vx*T,H:vy*vy/(2*v.g)}}
+makeSim('s-co-hoc',{animated:true,
+  draw:function(ctx,w,h,v,C,s){
+    var p=proj(v),g=v.g,m={l:24,r:36,t:28,b:36};
+    var sc=Math.min((w-m.l-m.r)/p.R,(h-m.t-m.b)/(p.H*1.25));
+    var X=function(x){return m.l+x*sc},Y=function(y){return h-m.b-y*sc};
+    ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke();
+    ctx.setLineDash([4,5]);ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.beginPath();
+    for(var i=0;i<=60;i++){var t=p.T*i/60,x=X(p.vx*t),y=Y(p.vy*t-.5*g*t*t);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=C.mute;ctx.font=MONO;ctx.textAlign='center';
+    ctx.fillText(nf(p.R,1)+' m',X(p.R),Y(0)+20);
+    ctx.fillText('cao '+nf(p.H,1)+' m',X(p.R/2),Y(p.H)-10);
+    var cyc=3.4,ph=Math.min((s.t%cyc)/2.6,1),t2=p.T*ph;
+    var bx=X(p.vx*t2),by=Y(p.vy*t2-.5*g*t2*t2),ux=p.vx,uy=p.vy-g*t2,k=1.4;
+    if(Math.hypot(ux,uy)*k>4){ctx.strokeStyle=C.acc2;ctx.fillStyle=C.acc2;ctx.lineWidth=2;arrow(ctx,bx,by,bx+ux*k,by-uy*k)}
+    ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(bx,by,7,0,TAU);ctx.fill();
+  },
+  info:function(v){var p=proj(v);return 'Tầm xa <b>'+nf(p.R,1)+' m</b> · độ cao cực đại <b>'+nf(p.H,1)+' m</b> · thời gian bay <b>'+nf(p.T,2)+' s</b>. Mũi tên đỏ là vận tốc lúc đó. Hai góc bù nhau, như 30° và 60°, cho cùng tầm xa.'}
+});
+})();
+</script>
+</body>
+</html>

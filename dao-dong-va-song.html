@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dao động và sóng · Thế giới vật lý</title>
+<meta name="description" content="Dao động (chuyển động lặp đi lặp lại quanh một vị trí cân bằng) lan ra thành sóng (sự lan truyền của dao động trong không gian, mang năng lượng đi mà không mang theo vật chất). Âm thanh, sóng biển và ánh sáng đều là sóng.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html" aria-current="page">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="song">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Galileo và Huygens, thế kỷ 17</p>
+      <h2>Dao động và sóng</h2>
+      <p class="lede">Dao động (chuyển động lặp đi lặp lại quanh một vị trí cân bằng) lan ra thành sóng (sự lan truyền của dao động trong không gian, mang năng lượng đi mà không mang theo vật chất). Âm thanh, sóng biển và ánh sáng đều là sóng.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Chu kỳ (thời gian để một dao động lặp lại) và tần số (số dao động trong một giây, đơn vị Hz, héc) là nghịch đảo của nhau.</li>
+          <li>Bước sóng (khoảng cách giữa hai đỉnh sóng liền nhau) nhân với tần số bằng tốc độ truyền sóng.</li>
+          <li>Giao thoa (hiện tượng hai sóng gặp nhau rồi cộng lại): cùng pha (đỉnh trùng đỉnh) thì mạnh lên gấp đôi, ngược pha (đỉnh trùng đáy) thì triệt tiêu nhau.</li>
+          <li>Cộng hưởng (hiện tượng vật dao động rất mạnh khi bị kích thích đúng tần số riêng của nó), giống như đẩy xích đu đúng nhịp.</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>v = λ · f</code>
+          <p>v (tốc độ truyền sóng, m/s, mét trên giây), λ (đọc là lam-đa, bước sóng, đơn vị m, mét), f (tần số, Hz, héc).</p></div>
+        <div class="fx"><code>T = 1 / f</code>
+          <p>T (chu kỳ, đơn vị s, giây), f (tần số, Hz, héc).</p></div>
+      </div>
+      <figure class="lab" id="s-song">
+        <p class="cap">Cộng hai sóng</p>
+        <canvas role="img" aria-label="Hai sóng ở trên và dưới, đường tổng của chúng ở dưới cùng"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Sóng 1: số đỉnh sóng trong khung hình</span><input type="range" id="b1" data-k="f1" min="1" max="8" step="0.5" value="5" data-dec="1"><output data-for="b1"></output></label>
+          <label class="ctl"><span>Sóng 2: số đỉnh sóng trong khung hình</span><input type="range" id="b2" data-k="f2" min="1" max="8" step="0.5" value="6" data-dec="1"><output data-for="b2"></output></label>
+          <label class="ctl"><span>Độ lệch pha của sóng 2 (pha: vị trí của sóng trong một chu kỳ, đo bằng độ)</span><input type="range" id="b3" data-k="ph" min="0" max="360" step="5" value="0" data-unit="°"><output data-for="b3"></output></label>
+        </div>
+        <div class="row"><button class="btn" type="button" data-play></button></div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="co-hoc-co-dien.html"><small>← Mảng trước</small><span>Cơ học cổ điển</span></a><a href="nhiet-dong-luc-hoc.html"><small>Mảng sau →</small><span>Nhiệt động lực học</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 2. Sóng */
+makeSim('s-song',{animated:true,
+  draw:function(ctx,w,h,v,C,s){
+    var lane=h/3,a=lane*.22,c=.12,ph=rad(v.ph);
+    var L=[['Sóng 1',C.acc],['Sóng 2',C.acc2],['Tổng hai sóng',C.fg]];
+    for(var i=0;i<3;i++){
+      var cy=lane*(i+.5);
+      ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
+      ctx.strokeStyle=L[i][1];ctx.lineWidth=i==2?3:2;ctx.beginPath();
+      for(var x=0;x<=w;x+=2){
+        var u=x/w,y1=Math.sin(TAU*v.f1*(u-c*s.t)),y2=Math.sin(TAU*v.f2*(u-c*s.t)+ph);
+        var y=i==0?y1:i==1?y2:(y1+y2);
+        x?ctx.lineTo(x,cy-y*a):ctx.moveTo(x,cy-y*a);
+      }
+      ctx.stroke();
+      ctx.fillStyle=C.mute;ctx.font=MONO;ctx.textAlign='left';ctx.fillText(L[i][0],10,cy-lane/2+16);
+    }
+  },
+  info:function(v){
+    if(v.f1===v.f2){var k=2*Math.abs(Math.cos(rad(v.ph)/2));
+      return 'Hai sóng cùng tần số. Biên độ của sóng tổng gấp <b>'+nf(k,2)+'</b> lần sóng đơn. Lệch pha 0° thì mạnh gấp đôi, lệch 180° thì triệt tiêu hết.'}
+    var d=Math.abs(v.f1-v.f2);
+    return 'Hai tần số lệch nhau <b>'+nf(d,1)+'</b> đỉnh. Sóng tổng phình ra rồi xẹp lại khoảng <b>'+nf(d,1)+'</b> lần trong khung. Đó là phách (hiện tượng biên độ lúc to lúc nhỏ khi cộng hai sóng có tần số gần nhau).'
+  }
+});
+})();
+</script>
+</body>
+</html>

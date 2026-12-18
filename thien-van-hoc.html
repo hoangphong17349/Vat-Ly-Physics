@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiên văn học và vũ trụ học · Thế giới vật lý</title>
+<meta name="description" content="Thiên văn học (nghiên cứu các thiên thể như hành tinh, sao, thiên hà) và vũ trụ học (nghiên cứu nguồn gốc, cấu trúc và số phận của toàn vũ trụ) đem các định luật vật lý ra áp dụng ở quy mô lớn nhất.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Các mảng vật lý">
+  <div class="wrap">
+    <a href="index.html">Trang chủ</a>
+    <a href="co-hoc-co-dien.html">Cơ học cổ điển</a>
+    <a href="dao-dong-va-song.html">Dao động và sóng</a>
+    <a href="nhiet-dong-luc-hoc.html">Nhiệt động lực học</a>
+    <a href="dien-tu-hoc.html">Điện từ học</a>
+    <a href="quang-hoc.html">Quang học</a>
+    <a href="thuyet-tuong-doi.html">Thuyết tương đối</a>
+    <a href="co-hoc-luong-tu.html">Cơ học lượng tử</a>
+    <a href="vat-ly-hat-nhan.html">Hạt nhân</a>
+    <a href="thien-van-hoc.html" aria-current="page">Thiên văn học</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="thien-van">
+  <div class="wrap">
+    <header class="sh">
+      <p class="era">Kepler, 1609</p>
+      <h2>Thiên văn học và vũ trụ học</h2>
+      <p class="lede">Thiên văn học (nghiên cứu các thiên thể như hành tinh, sao, thiên hà) và vũ trụ học (nghiên cứu nguồn gốc, cấu trúc và số phận của toàn vũ trụ) đem các định luật vật lý ra áp dụng ở quy mô lớn nhất.</p>
+    </header>
+    <div class="cols">
+      <div class="txt">
+        <h3>Ý chính</h3>
+        <ul>
+          <li>Định luật Kepler thứ nhất: hành tinh chạy theo hình elip (đường bầu dục) với Mặt Trời ở một tiêu điểm (một trong hai điểm đặc biệt nằm bên trong elip).</li>
+          <li>Định luật thứ hai: đường nối Mặt Trời với hành tinh quét những diện tích bằng nhau trong những khoảng thời gian bằng nhau, nên hành tinh chạy nhanh nhất khi ở gần Mặt Trời.</li>
+          <li>Định luật thứ ba: bình phương chu kỳ quay tỉ lệ với lập phương của bán trục lớn (nửa đoạn dài nhất của elip).</li>
+          <li>Vũ trụ đang giãn nở (các thiên hà ngày càng xa nhau). Theo mô hình hiện nay, Big Bang (vụ nổ lớn: thời điểm vũ trụ bắt đầu giãn nở từ trạng thái cực nóng và đặc) xảy ra cách đây khoảng 13,8 tỉ năm.</li>
+          <li>Vật chất thông thường chỉ chiếm khoảng 5% vũ trụ. Phần còn lại là vật chất tối (dạng vật chất chưa quan sát trực tiếp, chỉ thấy qua lực hấp dẫn của nó) và năng lượng tối (nguyên nhân chưa rõ khiến vũ trụ giãn nở nhanh dần).</li>
+        </ul>
+        <h3>Công thức</h3>
+        <div class="fx"><code>F = G · M · m / r²</code>
+          <p>Định luật vạn vật hấp dẫn. F (lực hấp dẫn, N, niutơn), G (hằng số hấp dẫn, khoảng 6,674·10⁻¹¹ N·m²/kg²), M và m (khối lượng của hai vật), r (khoảng cách giữa chúng).</p></div>
+        <div class="fx"><code>T² = 4π² · a³ / (G · M)</code>
+          <p>Định luật Kepler thứ ba. T (chu kỳ quay quanh vật nặng M), a (bán trục lớn của quỹ đạo), π (số pi, khoảng 3,14159).</p></div>
+      </div>
+      <figure class="lab" id="s-thien-van">
+        <p class="cap">Quỹ đạo elip của một hành tinh</p>
+        <canvas role="img" aria-label="Quỹ đạo elip với Mặt Trời ở tiêu điểm và các hình quạt có diện tích bằng nhau"></canvas>
+        <div class="ctls">
+          <label class="ctl"><span>Độ dẹt của elip (độ lệch tâm: 0 là hình tròn, càng gần 1 càng dẹt)</span><input type="range" id="i1" data-k="e" min="0" max="0.9" step="0.01" value="0.5" data-dec="2"><output data-for="i1"></output></label>
+        </div>
+        <div class="row"><button class="btn" type="button" data-play></button></div>
+        <p class="read"></p>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pager"><a href="vat-ly-hat-nhan.html"><small>← Mảng trước</small><span>Hạt nhân</span></a><a href="index.html"><small>Hết rồi →</small><span>Về trang chủ</span></a></div>
+    <p>Các mô phỏng là mô hình đã đơn giản hóa để dễ nhìn. Số liệu được làm tròn.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Phys,makeSim=P.makeSim,arrow=P.arrow,nf=P.nf,rad=P.rad,deg=P.deg,clamp=P.clamp,TAU=P.TAU,MONO=P.MONO;
+
+/* 9. Quỹ đạo */
+makeSim('s-thien-van',{animated:true,
+  draw:function(ctx,w,h,v,C,s){
+    var e=v.e,q=Math.sqrt(1-e*e),a=Math.min((w-44)/2,(h-44)/(2*q)),b=a*q,cx=w/2,cy=h/2,fx=cx+a*e;
+    function kep(M){var E=M;for(var i=0;i<8;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E}
+    function P(E){return[fx+a*(Math.cos(E)-e),cy-b*Math.sin(E)]}
+    var K=12;
+    for(var k=0;k<K;k++){
+      var E0=kep(k*TAU/K),E1=kep((k+1)*TAU/K);
+      ctx.beginPath();ctx.moveTo(fx,cy);
+      for(var j=0;j<=8;j++){var p=P(E0+(E1-E0)*j/8);ctx.lineTo(p[0],p[1])}
+      ctx.closePath();ctx.globalAlpha=k%2?.08:.24;ctx.fillStyle=C.acc3;ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.beginPath();
+    for(var i=0;i<=120;i++){var pp=P(TAU*i/120);i?ctx.lineTo(pp[0],pp[1]):ctx.moveTo(pp[0],pp[1])}
+    ctx.stroke();
+    ctx.globalAlpha=.25;ctx.fillStyle=C.acc3;ctx.beginPath();ctx.arc(fx,cy,17,0,TAU);ctx.fill();
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(fx,cy,8,0,TAU);ctx.fill();
+    var M2=TAU*((s.t/8)%1),pl=P(kep(M2));
+    ctx.fillStyle=C.acc2;ctx.beginPath();ctx.arc(pl[0],pl[1],6,0,TAU);ctx.fill();
+  },
+  info:function(v){
+    var e=v.e,vp=29.78*Math.sqrt((1+e)/(1-e)),va=29.78*Math.sqrt((1-e)/(1+e));
+    return 'Với quỹ đạo có bán trục lớn 1 AU (đơn vị thiên văn, khoảng cách trung bình từ Trái Đất đến Mặt Trời, gần 150 triệu km), chu kỳ luôn là 1 năm. Tốc độ ở cận điểm (điểm gần Mặt Trời nhất) <b>'+nf(vp,1)+' km/s</b>, ở viễn điểm (điểm xa nhất) <b>'+nf(va,1)+' km/s</b> (ki-lô-mét trên giây). 12 hình quạt có diện tích bằng nhau, mỗi quạt ứng với cùng một khoảng thời gian.';
+  }
+});
+})();
+</script>
+</body>
+</html>
