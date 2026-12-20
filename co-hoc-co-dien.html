@@ -127,6 +127,20 @@
                 </div>
               </figcaption>
             </figure>
+            <figure class="video" id="video-tuong-doi">
+              <div class="video-frame" data-src="assets/video/nguyen-ly-tuong-doi-galileo.html">
+                <button class="video-open" type="button"><span class="video-play" aria-hidden="true"></span><span>Xem video</span></button>
+              </div>
+              <figcaption class="video-cap">
+                <strong>Nguyên lý tương đối của Galileo</strong>
+                <p>Video vuốt ngang gồm 9 cảnh: khoang kín dưới boong tàu trong sách năm 1632 của Galileo, thả bóng trên tàu đứng yên và tàu chạy đều, vì sao người trên bờ và người trên tàu thấy khác nhau, cách cộng vận tốc, ngoại lệ khi phanh gấp, Trái Đất đang lao quanh Mặt Trời, và bước tiếp theo của Einstein. Có nhạc nền.</p>
+                <p class="video-tip">Chạm màn hình để bắt đầu. Vuốt ngang, hoặc chạm mép trái hay mép phải, để chuyển cảnh. Trên máy tính, dùng phím mũi tên trái và phải để chuyển cảnh, phím M để tắt nhạc.</p>
+                <div class="row">
+                  <button class="btn video-close" type="button" hidden>Đóng video</button>
+                  <a class="btn" href="assets/video/nguyen-ly-tuong-doi-galileo.html" target="_blank" rel="noopener">Mở ở tab mới</a>
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </article>
@@ -315,6 +329,8 @@ btn.addEventListener('click',function(){
 document.querySelectorAll('.video').forEach(function(v){
   var frame=v.querySelector('.video-frame'),open=v.querySelector('.video-open'),close=v.querySelector('.video-close');
   open.addEventListener('click',function(){
+    /* chỉ cho một video chạy một lúc, để hai bản nhạc nền không chồng lên nhau */
+    document.querySelectorAll('.video-close:not([hidden])').forEach(function(b){b.click()});
     var f=document.createElement('iframe');
     f.src=frame.dataset.src;f.title='Video: '+v.querySelector('strong').textContent;
     f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');

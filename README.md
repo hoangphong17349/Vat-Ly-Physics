@@ -21,6 +21,7 @@ Trang web học vật lý bằng tiếng Việt, chia thành 9 mảng. Mỗi m�
 - `common.js`: mã dùng chung cho các mô phỏng. Mỗi trang nạp file này rồi chạy mô phỏng riêng của nó, viết ngay trong file HTML của trang đó.
 - `audio/galileo.mp3`: bản đọc phần Galileo Galilei trong trang cơ học cổ điển (2 phút 21 giây)
 - `video/quan-tinh-galileo.html`: video "Quán tính của Galileo", viết thành một trang HTML vuốt ngang gồm 10 cảnh, có nhạc nền tạo bằng code. Trang cơ học cổ điển nhúng nó trong mục Video của phần Galileo.
+- `video/nguyen-ly-tuong-doi-galileo.html`: video "Nguyên lý tương đối của Galileo", cùng dạng trang HTML vuốt ngang, gồm 9 cảnh, cũng nằm trong mục Video của phần Galileo.
 
 ## Ghi công
 
