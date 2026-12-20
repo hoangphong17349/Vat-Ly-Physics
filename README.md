@@ -5,7 +5,7 @@ Trang web học vật lý bằng tiếng Việt, chia thành 9 mảng. Mỗi m�
 ## Các trang
 
 - `index.html`: trang chủ, liệt kê 9 mảng
-- `co-hoc-co-dien.html`: cơ học cổ điển (ném xiên)
+- `co-hoc-co-dien.html`: cơ học cổ điển (ném xiên; thêm phần Galileo, vạn vật hấp dẫn của Newton, ba định luật Kepler, cơ học Euler, Lagrange, Hamilton)
 - `dao-dong-va-song.html`: dao động và sóng (cộng hai sóng)
 - `nhiet-dong-luc-hoc.html`: nhiệt động lực học (hộp khí có pít-tông)
 - `dien-tu-hoc.html`: điện từ học (điện trường của hai điện tích)
