@@ -121,5 +121,6 @@ footer p{margin:0 0 6px;max-width:70ch}
 .reader-row{display:flex;align-items:center;gap:12px}
 .reader-seek{flex:1;min-width:0;accent-color:var(--accent)}
 .reader-time{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.reader-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.reader-note,.reader-credit{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.reader-credit{overflow-wrap:anywhere}
 .reader[data-state="error"] .reader-note{color:var(--accent2)}

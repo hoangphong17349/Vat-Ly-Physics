@@ -20,6 +20,12 @@ Trang web học vật lý bằng tiếng Việt, chia thành 9 mảng. Mỗi m�
 - `style.css`: kiểu dáng dùng chung, tự đổi sáng hoặc tối theo thiết bị
 - `common.js`: mã dùng chung cho các mô phỏng. Mỗi trang nạp file này rồi chạy mô phỏng riêng của nó, viết ngay trong file HTML của trang đó.
 
+- `audio/galileo.mp3`: bản đọc phần Galileo Galilei trong trang cơ học cổ điển (2 phút 21 giây)
+
+## Ghi công
+
+Giọng đọc: Piper TTS (phần mềm chuyển chữ thành giọng nói, của Home Assistant, nền tảng nhà thông minh mã nguồn mở), mô hình vi_VN-vais1000-medium, huấn luyện trên bộ dữ liệu [VAIS-1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), giấy phép CC BY 4.0 (cho dùng tự do nhưng phải ghi nguồn). Mô hình phân phối qua [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (bộ công cụ giọng nói).
+
 ## Cách xem
 
 Mở `index.html` bằng trình duyệt là dùng được, không cần cài gì. Phông chữ lấy từ Google Fonts nên cần có mạng, nếu không trang vẫn chạy nhưng dùng phông mặc định.
