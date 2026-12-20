@@ -77,6 +77,15 @@
         <div class="meta">
           <p class="era">1564–1642 · Ý</p>
           <h3>Galileo Galilei</h3>
+          <div class="reader" id="reader-galileo" data-state="idle">
+            <button class="btn reader-btn" type="button"><span class="reader-ico" aria-hidden="true"></span><span class="reader-lbl">Nghe đọc phần này</span></button>
+            <div class="reader-row">
+              <input class="reader-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Tua bản đọc" disabled>
+              <span class="reader-time">0:00 / 2:21</span>
+            </div>
+            <p class="reader-note">Bản đọc ngắn khoảng hai phút rưỡi. Công thức và số liệu được đọc thành lời. Giọng đọc: Piper (phần mềm đọc giọng nói mã nguồn mở), mô hình vais1000 huấn luyện từ bộ dữ liệu VAIS-1000, giấy phép CC BY 4.0.</p>
+            <audio preload="metadata" src="assets/audio/galileo.mp3"></audio>
+          </div>
         </div>
         <div class="body">
           <p>Galileo (nhà vật lý và thiên văn người Ý) đưa thí nghiệm vào trung tâm của vật lý. Trước ông, người ta tin Aristotle (triết gia Hy Lạp cổ, sống ở thế kỷ 4 trước Công nguyên) và chỉ suy luận. Galileo đo đạc rồi mới kết luận. Hai ý tưởng của ông là nền móng cho Newton.</p>
@@ -248,6 +257,48 @@ makeSim('s-co-hoc',{animated:true,
     ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(bx,by,7,0,TAU);ctx.fill();
   },
   info:function(v){var p=proj(v);return 'Tầm xa <b>'+nf(p.R,1)+' m</b> · độ cao cực đại <b>'+nf(p.H,1)+' m</b> · thời gian bay <b>'+nf(p.T,2)+' s</b>. Mũi tên đỏ là vận tốc lúc đó. Hai góc bù nhau, như 30° và 60°, cho cùng tầm xa.'}
+});
+})();
+</script>
+<script>
+/* Nút nghe đọc phần Galileo */
+(function(){
+"use strict";
+var box=document.getElementById('reader-galileo');
+if(!box)return;
+var audio=box.querySelector('audio'),btn=box.querySelector('.reader-btn'),lbl=box.querySelector('.reader-lbl');
+var seek=box.querySelector('.reader-seek'),time=box.querySelector('.reader-time'),note=box.querySelector('.reader-note');
+var noteText=note.textContent,dragging=false;
+function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function state(st,text){box.dataset.state=st;lbl.textContent=text}
+function paint(){
+  var d=audio.duration;
+  time.textContent=mmss(audio.currentTime)+' / '+(isFinite(d)?mmss(d):'2:21');
+  if(!dragging&&isFinite(d)&&d>0)seek.value=Math.round(audio.currentTime/d*1000);
+}
+function ready(){seek.disabled=false;paint()}
+audio.addEventListener('loadedmetadata',ready);
+if(audio.readyState>=1)ready();
+audio.addEventListener('timeupdate',paint);
+audio.addEventListener('play',function(){state('playing','Tạm dừng')});
+audio.addEventListener('pause',function(){if(!audio.ended)state('paused','Nghe tiếp')});
+audio.addEventListener('ended',function(){state('idle','Nghe lại');seek.value=1000});
+audio.addEventListener('error',function(){state('error','Không phát được');note.textContent='Không tải được file âm thanh. Hãy tải lại trang rồi thử lần nữa.'});
+btn.addEventListener('click',function(){
+  if(box.dataset.state==='error'){audio.load();note.textContent=noteText;state('idle','Nghe đọc phần này')}
+  if(audio.paused){
+    if(audio.ended)audio.currentTime=0;
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){state('paused','Nghe tiếp')});
+  }else audio.pause();
+});
+seek.addEventListener('input',function(){
+  dragging=true;
+  if(isFinite(audio.duration))time.textContent=mmss(seek.value/1000*audio.duration)+' / '+mmss(audio.duration);
+});
+seek.addEventListener('change',function(){
+  dragging=false;
+  if(isFinite(audio.duration))audio.currentTime=seek.value/1000*audio.duration;
 });
 })();
 </script>
