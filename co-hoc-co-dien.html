@@ -110,6 +110,24 @@
           </ul>
           <div class="fx"><code>v = g · t      s = ½ · g · t²</code>
             <p>v (vận tốc sau thời gian t, đơn vị m/s, mét trên giây), s (quãng đường đã rơi, đơn vị m, mét), t (thời gian rơi, đơn vị s, giây), g (gia tốc rơi tự do, trên Trái Đất khoảng 9,81 m/s²). Ví dụ rơi 3 giây: s = ½ · 9,81 · 3² ≈ 44,1 m.</p></div>
+
+          <h4>Video</h4>
+          <div class="videos">
+            <figure class="video" id="video-quan-tinh">
+              <div class="video-frame" data-src="assets/video/quan-tinh-galileo.html">
+                <button class="video-open" type="button"><span class="video-play" aria-hidden="true"></span><span>Xem video</span></button>
+              </div>
+              <figcaption class="video-cap">
+                <strong>Quán tính của Galileo</strong>
+                <p>Video vuốt ngang gồm 10 cảnh: niềm tin cũ của Aristotle, thí nghiệm bi lăn trên hai mặt phẳng nghiêng, vì sao vật dừng lại (do ma sát, tức lực cản giữa hai bề mặt), nguyên lý quán tính và con tàu của Galileo. Có nhạc nền.</p>
+                <p class="video-tip">Chạm màn hình để bắt đầu. Vuốt ngang, hoặc chạm mép trái hay mép phải, để chuyển cảnh. Giữ ngón tay để tạm dừng. Trên máy tính, dùng phím mũi tên trái và phải để chuyển cảnh, phím cách để tạm dừng, phím M để tắt nhạc.</p>
+                <div class="row">
+                  <button class="btn video-close" type="button" hidden>Đóng video</button>
+                  <a class="btn" href="assets/video/quan-tinh-galileo.html" target="_blank" rel="noopener">Mở ở tab mới</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 
@@ -292,6 +310,20 @@ btn.addEventListener('click',function(){
     var p=audio.play();
     if(p&&p.catch)p.catch(function(){state('paused','Nghe tiếp')});
   }else audio.pause();
+});
+/* Video: chỉ tải khi bấm, đóng thì gỡ khung để dừng cả nhạc nền */
+document.querySelectorAll('.video').forEach(function(v){
+  var frame=v.querySelector('.video-frame'),open=v.querySelector('.video-open'),close=v.querySelector('.video-close');
+  open.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src=frame.dataset.src;f.title='Video: '+v.querySelector('strong').textContent;
+    f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');
+    frame.appendChild(f);open.hidden=true;close.hidden=false;f.focus();
+  });
+  close.addEventListener('click',function(){
+    var f=frame.querySelector('iframe');if(f)f.remove();
+    open.hidden=false;close.hidden=true;open.focus();
+  });
 });
 seek.addEventListener('input',function(){
   dragging=true;
