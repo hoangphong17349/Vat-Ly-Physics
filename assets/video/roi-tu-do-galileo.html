@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rơi tự do của Galileo</title>
+<style>
+:root{--ink:#f5f1e6;--gold:#ffc857;--ice:#8fd3ff;--rose:#ff6b8b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#03040a;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.phone{position:relative;height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));aspect-ratio:9/16;overflow:hidden;background:#0a0d1f;border-radius:clamp(0px,2vw,22px);box-shadow:0 0 80px rgba(80,100,255,.25);user-select:none;-webkit-user-select:none;touch-action:none;--u:3.6px}
+.stars{position:absolute;inset:0;background-repeat:no-repeat;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 34% 8%,#cfd8ff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 82% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 46%,#cfd8ff,transparent),radial-gradient(1px 1px at 70% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 90% 55%,#fff,transparent),radial-gradient(1px 1px at 8% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 48% 66%,#cfd8ff,transparent),radial-gradient(1px 1px at 76% 82%,#fff,transparent),radial-gradient(1.2px 1.2px at 30% 90%,#fff,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+
+.track{position:absolute;inset:0;display:flex;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.slide{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;padding-top:calc(var(--u)*9);background:var(--bg)}
+.scene{flex:0 0 50%;display:flex;align-items:center;justify-content:center;padding:0 calc(var(--u)*3)}
+.scene svg{width:100%;height:100%;overflow:visible}
+.cap{flex:1;padding:calc(var(--u)*2) calc(var(--u)*6) calc(var(--u)*9)}
+.cap>*{opacity:0}
+.slide.active .cap>*{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+.slide.active .cap>:nth-child(1){animation-delay:.15s}
+.slide.active .cap>:nth-child(2){animation-delay:.35s}
+.slide.active .cap>:nth-child(3){animation-delay:.8s}
+.tag{font-size:calc(var(--u)*2.9);letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:calc(var(--u)*2)}
+h2{font-size:calc(var(--u)*6.2);line-height:1.18;margin-bottom:calc(var(--u)*3);font-weight:800}
+.cap p{font-size:calc(var(--u)*3.8);line-height:1.5;color:#dfe3f5}
+.cap p b{color:var(--gold);font-weight:700}
+
+.bars{position:absolute;top:calc(var(--u)*3);left:calc(var(--u)*3);right:calc(var(--u)*3);display:flex;gap:calc(var(--u)*1);z-index:5;pointer-events:none}
+.bar{flex:1;height:3px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.mute{position:absolute;top:calc(var(--u)*6);right:calc(var(--u)*3);z-index:6;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:calc(var(--u)*1.2) calc(var(--u)*3);font-size:calc(var(--u)*3);cursor:pointer}
+.hint{position:absolute;bottom:calc(var(--u)*4);left:0;right:0;text-align:center;font-size:calc(var(--u)*3);color:rgba(255,255,255,.7);z-index:4;animation:hint 9s forwards;pointer-events:none}
+@keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
+
+.start{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#1a2160,#05061a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*8);gap:calc(var(--u)*4)}
+.start .orb{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc857 50%,#d9822b);box-shadow:0 0 60px rgba(255,200,87,.6);animation:bob 2.4s ease-in-out infinite}
+.start h1{font-size:calc(var(--u)*9);line-height:1.1}
+.start p{font-size:calc(var(--u)*3.6);color:#b9c1ee;line-height:1.5}
+.start button{margin-top:calc(var(--u)*3);background:var(--gold);color:#201400;font-weight:800;border:0;border-radius:99px;padding:calc(var(--u)*3.4) calc(var(--u)*9);font-size:calc(var(--u)*4.4);cursor:pointer}
+
+/* ---------- Hoạt ảnh dùng chung ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.fi{opacity:0}
+.slide.active .fi{animation:fadeIn .8s both}
+.slide.active .d1{animation-delay:.5s}.slide.active .d2{animation-delay:1.6s}.slide.active .d3{animation-delay:2.8s}.slide.active .d4{animation-delay:4s}
+.pp{opacity:0;transform-box:fill-box;transform-origin:center}
+.slide.active .pp{animation:pop .5s both}
+.slide.active .qm{animation:bob 2s ease-in-out infinite}
+
+/* rơi nhanh dần (y = t²) rồi nằm yên, mờ dần, lặp lại */
+.slide.active .fallv{animation:fallv 3.4s linear infinite}
+@keyframes fallv{0%{transform:translateY(0);opacity:0}6%{opacity:1}8%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,0,.67,.33)}40%{transform:translateY(var(--d))}88%{transform:translateY(var(--d));opacity:1}100%{transform:translateY(var(--d));opacity:0}}
+.slide.active .fallslow{animation:fallslow 3.4s linear infinite}
+@keyframes fallslow{0%{transform:translateY(0);opacity:0}6%{opacity:1}8%{transform:translateY(0)}80%{transform:translateY(var(--d))}90%{transform:translateY(var(--d));opacity:1}100%{transform:translateY(var(--d));opacity:0}}
+.sway{transform-box:fill-box;transform-origin:center}
+.slide.active .sway{animation:sway .9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-11px) rotate(-28deg)}to{transform:translateX(11px) rotate(28deg)}}
+
+/* 2 */
+.slide.active .small2{animation:small2 3.6s linear infinite}
+.slide.active .big2{animation:big2 3.6s linear infinite}
+@keyframes big2{0%{transform:translateY(0);opacity:0}6%{opacity:1}8%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,0,.67,.33)}38%{transform:translateY(170px)}88%{transform:translateY(170px);opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes small2{0%{transform:translateY(0);opacity:0}6%{opacity:1}8%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,0,.67,.33)}70%{transform:translateY(180px)}88%{transform:translateY(180px);opacity:1}100%{transform:translateY(180px);opacity:0}}
+
+/* 4, 8: nhãn "cùng lúc" */
+.same{opacity:0}
+.slide.active .same{animation:same 3.4s linear infinite}
+@keyframes same{0%,42%{opacity:0}48%,88%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gBall" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffc857"/><stop offset="1" stop-color="#d9822b"/>
+    </radialGradient>
+    <radialGradient id="gHeavy" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#d9e0ff"/><stop offset=".5" stop-color="#7f8cff"/><stop offset="1" stop-color="#2a3270"/>
+    </radialGradient>
+    <radialGradient id="gEarth" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#9fe0ff"/><stop offset=".6" stop-color="#2f78d6"/><stop offset="1" stop-color="#143a7a"/>
+    </radialGradient>
+    <symbol id="feather" viewBox="-12 -16 24 32">
+      <path d="M0 -15 Q12 -2 0 15 Q-12 -2 0 -15Z" fill="#f2f2ff"/>
+      <line x1="0" y1="-15" x2="0" y2="16" stroke="#9aa6e8" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="hammer" viewBox="-16 -20 32 40">
+      <rect x="-2" y="-8" width="4" height="27" rx="1.5" fill="#b9824b"/>
+      <rect x="-14" y="-17" width="28" height="11" rx="2" fill="#aab4d9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="phone" id="phone">
+  <div class="stars"></div>
+  <div class="bars" id="bars"></div>
+  <button class="mute" id="mute">Nhạc: bật</button>
+
+  <div class="track" id="track">
+
+    <!-- 1 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(15,45,100,.55),rgba(5,6,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <line x1="20" y1="240" x2="340" y2="240" stroke="#7f8cff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <circle cx="90" cy="215" r="25" fill="url(#gHeavy)"/>
+          <use href="#feather" x="248" y="199" width="44" height="58" transform="rotate(-70 270 228)"/>
+          <text class="qm" x="180" y="120" text-anchor="middle" font-size="76" font-weight="800" fill="#ffc857">?</text>
+          <text x="90" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#cfd8ff">hòn đá</text>
+          <text x="270" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#cfd8ff">lông vũ</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">01 · MỞ ĐẦU</div>
+        <h2>Vật nặng rơi nhanh hơn vật nhẹ?</h2>
+        <p>Thả hòn đá và chiếc lông vũ (lông chim) cùng lúc, đá rơi trước. Nhưng bàn về <b>rơi tự do</b> (rơi chỉ do sức hút của Trái Đất), <b>Galileo Galilei</b> (nhà khoa học người Ý, 1564–1642) cho rằng mọi vật rơi nhanh như nhau.</p>
+      </div>
+      <div class="hint">Vuốt ngang hoặc chạm mép trái/phải để chuyển cảnh</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(70,40,20,.5),rgba(10,8,22,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <text x="180" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#ffc857">Aristotle tin: nặng rơi nhanh hơn</text>
+          <line x1="20" y1="252" x2="340" y2="252" stroke="#c9a66b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          <g transform="translate(110 60)"><g class="big2"><circle r="20" fill="url(#gHeavy)"/></g></g>
+          <g transform="translate(250 60)"><g class="small2"><circle r="10" fill="url(#gBall)"/></g></g>
+          <text x="110" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#cfd8ff">nặng</text>
+          <text x="250" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#cfd8ff">nhẹ</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">02 · NIỀM TIN CŨ</div>
+        <h2>Hơn 2000 năm: nặng rơi nhanh hơn</h2>
+        <p><b>Aristotle</b> (triết gia Hy Lạp cổ đại) cho rằng vật càng nặng càng rơi nhanh. Nhìn quanh nhà thì có vẻ đúng: hòn đá rơi nhanh hơn chiếc lá.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(60,35,80,.5),rgba(8,6,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <text class="fi d3" x="180" y="24" text-anchor="middle" font-size="22" font-weight="800" fill="#ff6b8b">Mâu thuẫn!</text>
+          <circle cx="60" cy="62" r="17" fill="url(#gHeavy)"/>
+          <circle cx="180" cy="62" r="9" fill="url(#gBall)"/>
+          <circle cx="285" cy="62" r="17" fill="url(#gHeavy)"/>
+          <circle cx="315" cy="66" r="9" fill="url(#gBall)"/>
+          <path d="M296 56 Q300 50 306 58" fill="none" stroke="#fff" stroke-width="2"/>
+          <g class="fi d1">
+            <path d="M60 88 V228 M52 218 L60 228 L68 218" fill="none" stroke="#ffc857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="60" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#ffc857">nhanh</text>
+          </g>
+          <g class="fi d2">
+            <path d="M180 78 V148 M172 138 L180 148 L188 138" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="180" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#8fd3ff">chậm</text>
+          </g>
+          <g class="fi d2">
+            <path d="M279 90 V150 M271 140 L279 150 L287 140" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="274" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#8fd3ff">chậm hơn?</text>
+          </g>
+          <g class="fi d3">
+            <path d="M318 90 V250 M310 240 L318 250 L326 240" fill="none" stroke="#ff6b8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="312" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#ff6b8b">nhanh hơn?</text>
+          </g>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">03 · GALILEO PHẢN BÁC</div>
+        <h2>Buộc nặng với nhẹ thì sao?</h2>
+        <p>Trong <b>thí nghiệm tưởng tượng</b> (thí nghiệm chỉ làm trong đầu), buộc vật nặng với vật nhẹ. Theo Aristotle, vật nhẹ kéo chậm lại, nhưng cả cặp lại nặng hơn nên phải nhanh hơn. Hai kết luận <b>mâu thuẫn</b> (trái ngược nhau): vậy ý của Aristotle sai.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(40,50,90,.5),rgba(6,8,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <line x1="20" y1="250" x2="340" y2="250" stroke="#9fb0ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <g transform="rotate(5 130 250)">
+            <rect x="108" y="95" width="44" height="155" fill="#d9d2c0"/>
+            <rect x="102" y="85" width="56" height="12" rx="2" fill="#b5ad98"/>
+            <g stroke="#b5ad98" stroke-width="3"><line x1="108" y1="125" x2="152" y2="125"/><line x1="108" y1="155" x2="152" y2="155"/><line x1="108" y1="185" x2="152" y2="185"/><line x1="108" y1="215" x2="152" y2="215"/></g>
+          </g>
+          <g transform="translate(184 100)"><g class="fallv" style="--d:137px"><circle r="13" fill="url(#gHeavy)"/></g></g>
+          <g transform="translate(210 100)"><g class="fallv" style="--d:143px"><circle r="7" fill="url(#gBall)"/></g></g>
+          <text class="same" x="260" y="200" text-anchor="middle" font-size="16" font-weight="800" fill="#ffc857">chạm đất</text>
+          <text class="same" x="260" y="220" text-anchor="middle" font-size="16" font-weight="800" fill="#ffc857">cùng lúc!</text>
+          <text x="180" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#cfd8ff">(truyền thuyết)</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">04 · TRUYỀN THUYẾT</div>
+        <h2>Tháp nghiêng Pisa</h2>
+        <p>Chuyện kể Galileo thả hai vật nặng nhẹ từ <b>tháp nghiêng Pisa</b> (tháp chuông nghiêng ở thành phố Pisa, nước Ý), và chúng chạm đất cùng lúc. Chưa có bằng chứng chắc chắn ông từng làm thật.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(20,60,85,.5),rgba(5,8,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <rect x="30" y="35" width="120" height="225" rx="14" fill="rgba(143,211,255,.08)" stroke="#8fd3ff" stroke-width="3"/>
+          <rect x="210" y="35" width="120" height="225" rx="14" fill="rgba(143,211,255,.08)" stroke="#8fd3ff" stroke-width="3"/>
+          <g transform="translate(65 62)"><g class="fallv" style="--d:173px"><circle r="11" fill="url(#gHeavy)"/></g></g>
+          <g transform="translate(115 62)"><g class="fallslow" style="--d:176px"><g class="sway"><use href="#feather" x="-12" y="-16" width="24" height="32"/></g></g></g>
+          <g transform="translate(245 62)"><g class="fallv" style="--d:173px"><circle r="11" fill="url(#gHeavy)"/></g></g>
+          <g transform="translate(295 62)"><g class="fallv" style="--d:176px"><use href="#feather" x="-12" y="-16" width="24" height="32"/></g></g>
+          <text x="90" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#ff6b8b">có không khí</text>
+          <text x="270" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#ffc857">chân không</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">05 · THỦ PHẠM</div>
+        <h2>Lông vũ rơi chậm vì không khí</h2>
+        <p><b>Lực cản không khí</b> (không khí chặn vật khi rơi) cản lông vũ nhiều hơn hòn bi. Trong <b>chân không</b> (nơi không có không khí), cả hai rơi cùng lúc.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(25,55,70,.5),rgba(5,8,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <polygon points="30,60 330,240 30,240" fill="#232b6b" stroke="#7f8cff" stroke-width="3" stroke-linejoin="round"/>
+          <g class="pp" style="animation-delay:.4s"><circle cx="40" cy="53" r="11" fill="url(#gBall)"/></g>
+          <g class="pp" style="animation-delay:1.3s"><circle cx="57" cy="63" r="11" fill="url(#gBall)"/><text x="57" y="39" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc857">1</text></g>
+          <g class="pp" style="animation-delay:2.2s"><circle cx="108" cy="94" r="11" fill="url(#gBall)"/><text x="108" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc857">4</text></g>
+          <g class="pp" style="animation-delay:3.1s"><circle cx="193" cy="145" r="11" fill="url(#gBall)"/><text x="193" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc857">9</text></g>
+          <g class="pp" style="animation-delay:4s"><circle cx="312" cy="216" r="11" fill="url(#gBall)"/><text x="312" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc857">16</text></g>
+          <text x="180" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#cfd8ff">số trên bi: quãng đường đã lăn (phần)</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">06 · ĐO ĐƯỢC CHUYỂN ĐỘNG</div>
+        <h2>Làm chậm lại để đo</h2>
+        <p>Vật rơi quá nhanh để đo, nên Galileo cho bi lăn trên <b>mặt phẳng nghiêng</b> (tấm ván đặt dốc), đo thời gian bằng <b>đồng hồ nước</b> (đo bằng lượng nước chảy ra). Sau 1, 2, 3, 4 giây, quãng đường là 1, 4, 9, 16 phần: tăng theo <b>bình phương</b> của thời gian (3 bình phương là 3 × 3 = 9).</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(70,40,70,.45),rgba(8,6,26,.88))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <line x1="20" y1="250" x2="340" y2="250" stroke="#9fb0ff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+          <g class="pp" style="animation-delay:.3s"><circle cx="70" cy="50" r="10" fill="url(#gBall)"/><text x="165" y="55" font-size="14" font-weight="700" fill="#cfd8ff">bắt đầu thả</text></g>
+          <g class="pp" style="animation-delay:1.3s"><circle cx="70" cy="68" r="10" fill="url(#gBall)" opacity=".9"/><path d="M92 68 H112" stroke="#ffc857" stroke-width="4" stroke-linecap="round"/><text x="165" y="73" font-size="14" font-weight="700" fill="#ffc857">1 giây: 9,8 m/s</text></g>
+          <g class="pp" style="animation-delay:2.4s"><circle cx="70" cy="122" r="10" fill="url(#gBall)"/><path d="M92 122 H132" stroke="#ffc857" stroke-width="4" stroke-linecap="round"/><text x="165" y="127" font-size="14" font-weight="700" fill="#ffc857">2 giây: 19,6 m/s</text></g>
+          <g class="pp" style="animation-delay:3.5s"><circle cx="70" cy="212" r="10" fill="url(#gBall)"/><path d="M92 212 H152" stroke="#ffc857" stroke-width="4" stroke-linecap="round"/><text x="165" y="217" font-size="14" font-weight="700" fill="#ffc857">3 giây: 29,4 m/s</text></g>
+          <text x="180" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#cfd8ff">mũi tên dài hơn = nhanh hơn</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">07 · CON SỐ</div>
+        <h2>Mỗi giây nhanh thêm 9,8 m/s</h2>
+        <p><b>m/s</b> (mét mỗi giây: mỗi giây đi được bao nhiêu mét). Vật rơi tự do <b>nhanh dần đều</b> (tốc độ tăng đều theo thời gian): mỗi giây thêm khoảng 9,8 m/s, gọi là <b>gia tốc</b> (mức tốc độ tăng thêm mỗi giây). Vật nặng hay nhẹ đều như vậy.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(10,10,30,.55),rgba(3,3,14,.92))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <circle cx="315" cy="50" r="15" fill="url(#gEarth)"/>
+          <text x="180" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#cfd8ff">Mặt Trăng: không có không khí</text>
+          <path d="M0 238 Q90 228 180 238 T360 238 V300 H0 Z" fill="#8a8fa8"/>
+          <ellipse cx="70" cy="266" rx="26" ry="7" fill="#6d7290"/>
+          <ellipse cx="250" cy="270" rx="34" ry="8" fill="#6d7290"/>
+          <g transform="translate(130 60)"><g class="fallv" style="--d:158px"><use href="#hammer" x="-16" y="-20" width="32" height="40"/></g></g>
+          <g transform="translate(230 60)"><g class="fallv" style="--d:162px"><use href="#feather" x="-12" y="-16" width="24" height="32"/></g></g>
+          <text class="same" x="180" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#ffc857">cùng lúc!</text>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">08 · MẶT TRĂNG, 1971</div>
+        <h2>Búa và lông vũ</h2>
+        <p>Năm 1971, <b>David Scott</b> (chỉ huy tàu <b>Apollo 15</b>, chuyến bay của Mỹ đưa người lên Mặt Trăng) thả cùng lúc một cái búa và một chiếc lông vũ. Mặt Trăng không có không khí, nên hai vật chạm đất cùng lúc. Galileo đã đúng!</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" style="--bg:linear-gradient(180deg,rgba(40,50,100,.5),rgba(5,6,24,.9))">
+      <div class="scene">
+        <svg viewBox="0 0 360 300">
+          <circle cx="100" cy="70" r="24" fill="url(#gHeavy)"/>
+          <circle cx="260" cy="70" r="11" fill="url(#gBall)"/>
+          <g class="fi d1">
+            <path d="M100 102 V166 M92 156 L100 166 L108 156" fill="none" stroke="#ffc857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M260 88 V120 M252 110 L260 120 L268 110" fill="none" stroke="#ffc857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="fi d2">
+            <text x="100" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#ffc857">hút mạnh</text>
+            <text x="100" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#8fd3ff">nhưng lì nhiều</text>
+            <text x="260" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#ffc857">hút nhẹ</text>
+            <text x="260" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#8fd3ff">và lì ít</text>
+          </g>
+          <g class="fi d3">
+            <path d="M100 232 V276 M92 266 L100 276 L108 266" fill="none" stroke="#ff6b8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M260 232 V276 M252 266 L260 276 L268 266" fill="none" stroke="#ff6b8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="180" y="258" text-anchor="middle" font-size="15" font-weight="800" fill="#ff6b8b">nhanh dần như nhau</text>
+          </g>
+        </svg>
+      </div>
+      <div class="cap">
+        <div class="tag">09 · VÌ SAO?</div>
+        <h2>Nặng bị hút mạnh, nhưng cũng “lì” hơn</h2>
+        <p>Trái Đất hút vật nặng mạnh hơn, nhưng vật nặng cũng khó đổi chuyển động hơn: đó là <b>quán tính</b> (xu hướng giữ nguyên chuyển động) lớn hơn. Hai điều bù nhau nên mọi vật nhanh dần như nhau. Newton (nhà vật lý người Anh) giải thích rõ năm 1687. Vuốt tiếp để xem lại!</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="start" id="start">
+    <div class="orb"></div>
+    <h1>Rơi tự do<br>của Galileo</h1>
+    <p>Video vuốt ngang, có nhạc nền. Bạn tự vuốt sang cảnh tiếp theo khi đọc xong.<br>Máy tính: phím ← → để chuyển cảnh.</p>
+    <button id="go">▶ Chạm để phát</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const phone=$('#phone'),track=$('#track'),barsBox=$('#bars');
+  const slides=[...document.querySelectorAll('.slide')];
+  const N=slides.length;
+  const bars=slides.map(()=>{const b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';barsBox.appendChild(b);return b.firstChild;});
+
+  function fit(){phone.style.setProperty('--u',(phone.clientWidth/100)+'px');}
+  fit();addEventListener('resize',fit);
+
+  let cur=0,running=false;
+
+  function go(i){
+    cur=((i%N)+N)%N;
+    track.style.transform='translateX('+(-cur*100)+'%)';
+    const s=slides[cur];
+    s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
+    setTimeout(()=>slides.forEach((x,k)=>{if(k!==cur)x.classList.remove('active');}),520);
+    bars.forEach((b,k)=>b.style.width=k<=cur?'100%':'0%');
+  }
+
+  /* ---------- Cử chỉ ---------- */
+  let down=false,sx=0,sy=0;
+  phone.addEventListener('pointerdown',e=>{
+    if(!running||e.target.closest('button'))return;
+    down=true;sx=e.clientX;sy=e.clientY;
+  });
+  phone.addEventListener('pointerup',e=>{
+    if(!down)return;down=false;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1));}
+    else if(Math.abs(dx)<14&&Math.abs(dy)<14){
+      const r=phone.getBoundingClientRect();
+      (e.clientX-r.left<r.width*.3)?go(cur-1):go(cur+1);
+    }
+  });
+  phone.addEventListener('pointercancel',()=>{down=false;});
+  addEventListener('keydown',e=>{
+    if(!running)return;
+    if(e.key==='ArrowRight')go(cur+1);
+    else if(e.key==='ArrowLeft')go(cur-1);
+    else if(e.key==='m'||e.key==='M')toggleMute();
+  });
+
+  /* ---------- Nhạc nền tạo bằng code ---------- */
+  let ac=null,master=null,bus=null,nextT=0,stepN=0,muted=false;
+  const CH=[[52,59,64,67,71],[48,55,60,64,67],[45,52,57,60,64],[50,57,62,66,69]];
+  const STEP=.4;
+  const mf=m=>440*Math.pow(2,(m-69)/12);
+  function tone(freq,t,d,type,gain,att){
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.linearRampToValueAtTime(gain,t+att);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.05);
+  }
+  function kick(t){
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.setValueAtTime(110,t);
+    o.frequency.exponentialRampToValueAtTime(40,t+.15);
+    g.gain.setValueAtTime(.25,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.25);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.3);
+  }
+  function play(n,t){
+    const ch=CH[Math.floor(n/8)%4],k=n%8;
+    if(k===0){[0,1,2,3].forEach(j=>{
+      tone(mf(ch[j]),t,STEP*8,'triangle',.07,.9);
+      tone(mf(ch[j])*1.004,t,STEP*8,'sine',.05,1.2);
+    });}
+    const pat=[2,4,3,4,2,4,3,1];
+    tone(mf(ch[pat[k]]+12+(k%4===3?12:0)),t,.9,'sine',.08,.01);
+    if(k%2===0)kick(t);
+  }
+  function sched(){
+    while(nextT<ac.currentTime+.4){play(stepN,nextT);nextT+=STEP;stepN++;}
+  }
+  function startMusic(){
+    try{
+      ac=new(window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=muted?0:.55;master.connect(ac.destination);
+      const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.connect(master);
+      bus=ac.createGain();bus.gain.value=.8;bus.connect(lp);
+      const dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();
+      dl.delayTime.value=.42;fb.gain.value=.38;wet.gain.value=.5;
+      bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(lp);
+      nextT=ac.currentTime+.1;stepN=0;
+      setInterval(sched,100);
+    }catch(err){ac=null;}
+  }
+  function toggleMute(){
+    muted=!muted;
+    $('#mute').textContent=muted?'Nhạc: tắt':'Nhạc: bật';
+    if(master)master.gain.setTargetAtTime(muted?0:.55,ac.currentTime,.05);
+    if(ac&&ac.state==='suspended')ac.resume();
+  }
+  $('#mute').addEventListener('click',e=>{e.stopPropagation();toggleMute();});
+  document.addEventListener('visibilitychange',()=>{
+    if(!ac)return;
+    if(document.hidden)ac.suspend();else ac.resume();
+  });
+
+  /* ---------- Bắt đầu ---------- */
+  $('#go').addEventListener('click',()=>{
+    startMusic();
+    $('#start').style.display='none';
+    running=true;
+    go(0);
+  });
+})();
+</script>
+</body>
+</html>
